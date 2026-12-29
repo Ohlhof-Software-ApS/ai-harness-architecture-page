@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Three Generations of AI Agent Harnesses — Engineering Case Study</title>
-  <meta name="description" content="How Ohlhof Software evolved from a Sept 2025 custom coding harness (Shaper) to a contract-driven multi-model engine (Gantry) to orchestrating SOTA harnesses inside a hardened Linux sandbox layer." />
+  <title>AI Agent Harnesses &amp; Hardened Sandbox Architecture — Case Study</title>
+  <meta name="description" content="How Ohlhof Software evolved from Mega Shaper (Gen 1) and Micro Shaper (Gen 1.5) to Gantry (Gen 2), a hardened Linux sandbox system layer (Gen 3), and a zero-inbound pull-only AI Software Factory." />
   <style>
     :root {
       --bg: #f8fafc;
@@ -19,6 +19,9 @@
       --amber-bg: #fffbeb;
       --amber-ink: #92400e;
       --amber-line: #fde68a;
+      --indigo-soft: #eef2ff;
+      --indigo-border: #c7d2fe;
+      --indigo-ink: #3730a3;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -31,27 +34,28 @@
     }
     a { color: var(--teal); text-decoration: none; font-weight: 600; }
     a:hover { text-decoration: underline; }
-    .wrap { max-width: 1020px; margin: 0 auto; padding: 0 24px; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
 
     nav.top {
       position: sticky; top: 0; z-index: 20;
-      background: rgba(248, 250, 252, 0.9);
+      background: rgba(248, 250, 252, 0.92);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
     }
     nav.top .inner {
-      height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      min-height: 58px; padding: 8px 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
     }
     .brand { font-weight: 800; font-size: 15px; letter-spacing: -0.02em; color: var(--ink); }
     .brand span { color: var(--teal); }
-    .nav-links { display: flex; gap: 18px; font-size: 13.5px; flex-wrap: wrap; }
+    .nav-links { display: flex; gap: 16px; font-size: 13.2px; flex-wrap: wrap; }
     .nav-links a { color: var(--muted); font-weight: 500; }
     .nav-links a:hover { color: var(--ink); text-decoration: none; }
 
     header.hero {
       background: linear-gradient(135deg, #0b1120 0%, #115e59 100%);
       color: #fff;
-      padding: 64px 0 54px;
+      padding: 62px 0 52px;
     }
     .eyebrow {
       display: inline-block; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em;
@@ -59,10 +63,10 @@
       padding: 4px 12px; border-radius: 999px; color: #ccfbf1; margin-bottom: 16px;
     }
     header.hero h1 {
-      margin: 0 0 14px; font-size: clamp(28px, 4.5vw, 42px); line-height: 1.15; letter-spacing: -0.025em; max-width: 820px;
+      margin: 0 0 14px; font-size: clamp(28px, 4.4vw, 42px); line-height: 1.15; letter-spacing: -0.025em; max-width: 860px;
     }
     header.hero p.lead {
-      margin: 0 0 24px; color: #cbd5e1; font-size: 16.5px; max-width: 780px;
+      margin: 0 0 24px; color: #cbd5e1; font-size: 16.2px; max-width: 800px;
     }
     header.hero strong { color: #ffffff; }
     .hero-meta {
@@ -87,21 +91,32 @@
     }
 
     .timeline {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 16px;
     }
     .gen-card {
-      border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; background: #f8fafc;
+      border: 1px solid var(--line); border-radius: 12px; padding: 17px 18px; background: #f8fafc;
       display: flex; flex-direction: column; justify-content: space-between;
     }
+    .gen-card.bridge { background: var(--indigo-soft); border-color: var(--indigo-border); }
+    .gen-card.bridge .gen-badge { color: var(--indigo-ink); }
     .gen-card.active { background: var(--teal-soft); border-color: var(--teal-border); }
     .gen-badge {
-      display: inline-block; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em;
+      display: inline-block; font-size: 10.8px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em;
       color: var(--teal); margin-bottom: 6px;
     }
-    .gen-card h3 { margin: 0 0 6px; font-size: 16.5px; }
-    .gen-date { font-size: 12.5px; color: var(--muted); font-weight: 600; margin-bottom: 10px; }
-    .gen-card p { font-size: 13.8px; }
-    .gen-links { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; }
+    .gen-card h3 { margin: 0 0 4px; font-size: 16px; }
+    .gen-date { font-size: 12.2px; color: var(--muted); font-weight: 600; margin-bottom: 9px; }
+    .gen-card p { font-size: 13.5px; }
+    .gen-links { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 10px; font-size: 12.8px; }
+
+    .two-col {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 14px;
+    }
+    .sub-card {
+      background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px;
+    }
+    .sub-card h3 { margin: 0 0 8px; font-size: 15.5px; }
+    .sub-card p, .sub-card li { font-size: 13.8px; }
 
     .callout {
       border-radius: 12px; padding: 16px 18px; margin: 16px 0;
@@ -113,9 +128,10 @@
     }
 
     .diagram-wrap {
-      background: var(--navy); border-radius: 14px; padding: 20px; margin: 18px 0; overflow-x: auto;
+      background: var(--navy); border-radius: 14px; padding: 18px; margin: 18px 0; overflow-x: auto;
     }
 
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table { width: 100%; border-collapse: collapse; font-size: 13.8px; margin-top: 12px; }
     th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
     th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); background: #f8fafc; }
@@ -123,6 +139,10 @@
     footer {
       border-top: 1px solid var(--line); padding: 28px 0 48px;
       font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      section { padding: 22px 18px; }
     }
   </style>
 </head>
@@ -132,9 +152,10 @@
       <div class="brand">Frank Ole Ohlhof <span>· AI Harness Architecture</span></div>
       <div class="nav-links">
         <a href="#arc">Evolution Arc</a>
-        <a href="#gen1">Gen 1: Shaper</a>
+        <a href="#gen1">Gen 1 &amp; 1.5: Shaper</a>
         <a href="#gen2">Gen 2: Gantry</a>
-        <a href="#gen3">Gen 3: Hardened Sandbox</a>
+        <a href="#gen3">Gen 3: Sandbox</a>
+        <a href="#factory">Live Factory</a>
         <a href="#repos">Public Code</a>
       </div>
     </div>
@@ -143,16 +164,17 @@
   <header class="hero">
     <div class="wrap">
       <span class="eyebrow">Engineering Case Study · Sept 2025 – Dec 2026</span>
-      <h1>Three Generations of AI Agent Harnesses</h1>
+      <h1>From Custom AI Harnesses to a Hardened Sandbox &amp; Pull-Only Software Factory</h1>
       <p class="lead">
-        A practitioner's write-up on building two complete custom AI coding harnesses from scratch — and then deliberately
-        moving to a <strong>hardened Linux sandbox system layer</strong> that orchestrates interchangeable SOTA harnesses
-        with proxy-isolated API vaults, deterministic verification skills, and real device testing.
+        A practitioner's write-up on building <strong>Mega Shaper</strong> (Gen 1), prototyping unattended multi-repo PoCs
+        in <strong>Micro Shaper</strong> (Gen 1.5), hardening real contract-driven gates in <strong>Gantry</strong> (Gen 2),
+        and deliberately moving to a <strong>hardened Linux sandbox system layer</strong> (Gen 3) that orchestrates
+        interchangeable SOTA harnesses behind root-isolated API vaults and zero-inbound job polling.
       </p>
       <div class="hero-meta">
         <span>📅 First commit: Sept 27, 2025</span>
         <span>🧪 1,300+ open-sourced automated tests</span>
-        <span>🔒 Zero secrets exposed to agent processes</span>
+        <span>🔒 Zero raw secrets &amp; zero inbound sandbox ports</span>
       </div>
     </div>
   </header>
@@ -162,93 +184,131 @@
       <h2>The Core Lesson: Know Where to Build vs. Where to Wrap</h2>
       <p>
         In 2025/2026, raw code stopped being a durable moat — any well-understood pattern can be regenerated quickly.
-        What <em>is</em> durable is operational judgment earned from actually running autonomous models against real multi-repo
-        codebases: knowing where models hallucinate, where loops spiral, how to isolate credentials, and how to turn
-        user friction into deterministic gates before spending tokens on vision or judge models.
+        What <em>is</em> durable is operational judgment earned from actually running models against real multi-repo
+        codebases: knowing where models hallucinate, where alibi gates fail silently, how to isolate credentials, and
+        when to stop rebuilding frontier loops and instead invest in the security, verification, and delivery layer around them.
       </p>
       <div class="timeline">
         <div class="gen-card">
           <div>
-            <span class="gen-badge">Gen 1 · Early Custom Loop</span>
-            <h3>ai_project_shaper</h3>
-            <div class="gen-date">Sept 27, 2025 – Oct 7, 2026 · 666 commits</div>
-            <p>Autonomous Flutter/Dart desktop harness built before modern coding agents matured: evolved from v1 Plan → Implement → Screenshot Vision-QA loops to a v2 MicroPlan, Claude/Lyceum stage router &amp; blocker engine. Still kept handy for clean, non-agentic sparring API calls.</p>
+            <span class="gen-badge">Gen 1 · Daily Workhorse</span>
+            <h3>Mega Shaper</h3>
+            <div class="gen-date">Sept 27, 2025 – Autumn 2026</div>
+            <p>Flutter/Dart desktop harness built before modern coding agents matured: Plan → Code → Screenshot Vision-QA → Git. Still used for lightweight non-agentic sparring API calls.</p>
           </div>
           <div class="gen-links">
-            <a href="https://github.com/Ohlhof-Software-ApS/ai_project_shaper">GitHub Repo →</a>
+            <a href="https://github.com/Ohlhof-Software-ApS/ai_project_shaper" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
+          </div>
+        </div>
+        <div class="gen-card bridge">
+          <div>
+            <span class="gen-badge">Gen 1.5 · Bridge Experiment</span>
+            <h3>Micro Shaper (<code>lib/v2</code>)</h3>
+            <div class="gen-date">Sept 12 – Oct 7, 2026 · ~19k LOC</div>
+            <p>Built full multi-project PoCs (Flutter app + Backoffice web + shared API) unattended with cheap Flash models for a few EUR/DKK. Too complex &amp; alibi-gated for daily work — but became the direct Dart blueprint for Gantry.</p>
+          </div>
+          <div class="gen-links">
+            <a href="https://github.com/Ohlhof-Software-ApS/ai_project_shaper/tree/master/lib/v2" target="_blank" rel="noopener noreferrer">Inspect lib/v2 ↗</a>
           </div>
         </div>
         <div class="gen-card">
           <div>
-            <span class="gen-badge">Gen 2 · Contract-Driven Engine</span>
+            <span class="gen-badge">Gen 2 · Contract Engine</span>
             <h3>ai_core + Gantry + Web</h3>
             <div class="gen-date">Oct 8 – Dec 17, 2026 · 1,295 tests</div>
-            <p>JSON Schema contracts (<code>*.run.yaml</code>), git worktrees, <code>CitationValidator</code>, <code>StopRules</code>, <code>RoomRedactor</code>, measured EU open-weight routing (Lyceum), and React 19 / TypeScript Command Room.</p>
+            <p>Turned Micro Shaper's vision into real production gates: JSON Schema <code>*.run.yaml</code> contracts, git worktrees, <code>CitationValidator</code>, <code>StopRules</code>, Lyceum benchmarks &amp; React 19/TS Command Room.</p>
           </div>
           <div class="gen-links">
-            <a href="https://ohlhof-software-aps.github.io/ohlhof_software_gantry/">What is Gantry →</a>
-            <a href="https://github.com/Ohlhof-Software-ApS/ohlhof_software_gantry_web">TS Command Room →</a>
+            <a href="https://ohlhof-software-aps.github.io/ohlhof_software_gantry/" target="_blank" rel="noopener noreferrer">What is Gantry ↗</a>
+            <a href="https://github.com/Ohlhof-Software-ApS/ohlhof_software_gantry_web" target="_blank" rel="noopener noreferrer">TS Command Room ↗</a>
           </div>
         </div>
         <div class="gen-card active">
           <div>
-            <span class="gen-badge">Gen 3 · System &amp; Verification Layer</span>
+            <span class="gen-badge">Gen 3 · System Layer</span>
             <h3>Hardened Linux Sandbox</h3>
-            <div class="gen-date">Q4 2026 – Present · Daily Production</div>
-            <p>Stopped fighting the pace of frontier coding harnesses. Instead, wrapped interchangeable SOTA harnesses inside a hardened Linux sandbox with root-owned API proxy vaults, local LAN service CI/CD, and deterministic <code>visual-ux-qa</code> gates.</p>
+            <div class="gen-date">Q4 2026 – Present · Daily Prod</div>
+            <p>Stopped fighting the pace of frontier coding harnesses. Wrapped interchangeable SOTA harnesses inside a hardened Linux sandbox with root API vaults, <code>visual-ux-qa-tool</code> gates &amp; pull-only factory execution.</p>
           </div>
           <div class="gen-links">
-            <a href="https://github.com/Ohlhof-Software-ApS/visual-ux-qa-tool">visual-ux-qa (TS) →</a>
-            <a href="#gen3">Sandbox Blueprint ↓</a>
+            <a href="https://github.com/Ohlhof-Software-ApS/visual-ux-qa-tool" target="_blank" rel="noopener noreferrer">visual-ux-qa-tool ↗</a>
+            <a href="#factory">Live Factory ↓</a>
           </div>
         </div>
       </div>
     </section>
 
     <section id="gen1">
-      <h2>Gen 1 — <code>ai_project_shaper</code> (Sept 2025 – Oct 2026)</h2>
+      <h2>Gen 1 ("Mega Shaper") &amp; Gen 1.5 ("Micro Shaper" · <code>lib/v2</code>)</h2>
       <p>
-        In September 2025, everyday coding agents still struggled with multi-file changes and had no reliable visual verification loop.
-        <code>ai_project_shaper</code> ("Mega Shaper", <code>git init 2025-09-27</code>, 666 commits, ~47k LOC) evolved over a full year —
-        from v1 desktop workflows around OpenAI/Gemini/BlackForest calls (planning, scoped edits, UI screenshots, vision rating, git squash)
-        to its September 2026 <code>lib/v2/</code> engine (~19k LOC) adding Claude, Lyceum open-weight routing, <code>MicroPlanService</code>,
-        and blocker reconciliation right up to October 7, 2026 — the day before <code>ai_core</code> and <code>Gantry</code> launched.
+        Both live inside <a href="https://github.com/Ohlhof-Software-ApS/ai_project_shaper" target="_blank" rel="noopener noreferrer"><code>ai_project_shaper</code></a>
+        (<code>git init 2025-09-27</code>, 666 commits, ~47k LOC Dart, 16 test files) — and looking at the jump from v1 to <code>lib/v2</code>
+        shows the exact inflection point where an experimental multi-project prototype turned into Gantry's architecture.
       </p>
+
+      <div class="two-col">
+        <div class="sub-card">
+          <h3>Gen 1: Mega Shaper (The Real Workhorse)</h3>
+          <p>
+            Built in September 2025 when standard chat tools couldn't edit multi-file codebases reliably. Provided structured
+            OpenAI/Gemini/Claude/Flux workflows, scoped multi-repo configs (<code>@project</code> read-only vs. opt-in <code>@rw:project</code>),
+            screenshot vision rating, and git squash commits.
+          </p>
+          <p>
+            <strong>Why it's still occasionally opened today:</strong> When you deliberately want direct, transparent,
+            <em>non-agentic</em> API sparring calls without spinning up a full tool-calling harness, Mega Shaper is still fast and predictable.
+          </p>
+        </div>
+        <div class="sub-card">
+          <h3>Gen 1.5: Micro Shaper (<code>lib/v2</code> — Experimental Leap)</h3>
+          <p>
+            Built in September 2026 (14 commits, ~19k LOC, 16 test files) with <code>MicroPlanService</code>
+            (<code>craft → checkpoint → plan → WP loop → review</code>), deterministic <code>ProjectRecipe</code> scaffolds,
+            <code>StageRouter</code>, <strong>Lyceum</strong> open-weight support, and <code>BlockerRunner</code>.
+          </p>
+          <p>
+            <strong>What it proved in experiments:</strong> Full working multi-project PoCs — a Flutter mobile app, a web
+            backoffice, and a shared API — generated in one unattended run by cheap Flash models for just a few EUR/DKK.
+          </p>
+        </div>
+      </div>
+
+      <h3>Honest Postmortem: Why Micro Shaper Stayed Gen 1.5 (and Why Gantry Is in Dart)</h3>
       <ul>
-        <li><strong>What survived into production:</strong> Its battle-tested structured provider payloads and retry logic were extracted into the dependency-free pure-Dart library <a href="https://github.com/Ohlhof-Software-ApS/ohlhof_software_ai_core"><code>ohlhof_software_ai_core</code></a> (123 passing tests, including an O(n) KMP <code>StreamWatchdog</code> and <code>ScopedPathGuard</code>).</li>
-        <li><strong>Why it's still occasionally used:</strong> Sometimes you deliberately do <em>not</em> want an agentic tool-calling loop — you want fast, transparent, direct API sparring calls. Shaper still fills that lightweight niche cleanly.</li>
-        <li><strong>Why Gen 1 hit a ceiling:</strong> Coupling prompt logic, UI state, and execution inside one app made multi-repo contracts, baseline-aware gates, and repeatable model benchmarking brittle.</li>
+        <li><strong>Why it never replaced Mega Shaper in daily work:</strong> Wiring a 1,000+ LOC unattended orchestrator into v1's Flutter desktop stores and 9 modal/sheet views made runs hard to govern, and its shell gate (<code>VerifyCommandRunner</code> — raw <code>/bin/sh -c</code> exit code + 120-line tail, no process-tree kill, no baseline separation, no citation validation) was too basic / "alibi-like" to trust unattended on real client code.</li>
+        <li><strong>Why it was the indispensable blueprint for Gen 2:</strong> Every core concept of <strong>Gantry v1.0</strong> — work-package contracts, stage routing, EU open-weight Lyceum routing, blocker pauses, workspace recipes — was already built and tested in Dart inside <code>lib/v2</code>. Reusing that proven Dart foundation is <em>both</em> why <code>ohlhof_software_ai_core</code> &amp; <code>Gantry</code> launched on <strong>October 8, 2026</strong> (24 hours after the last Shaper commit) <em>and</em> why Gantry's core engine stayed in Dart.</li>
       </ul>
     </section>
 
     <section id="gen2">
-      <h2>Gen 2 — Contract-Driven Engine (<code>Gantry</code> + <code>gantry_web</code>)</h2>
+      <h2>Gen 2 — Making the Gates Real (<code>Gantry</code> + <code>gantry_web</code> + <code>ai_core</code>)</h2>
       <p>
-        Generation 2 separated orchestration, safety, and human supervision into three tested repositories:
-        <a href="https://github.com/Ohlhof-Software-ApS/ohlhof_software_gantry"><code>ohlhof_software_gantry</code></a> (Dart engine, 887 tests),
-        <a href="https://github.com/Ohlhof-Software-ApS/ohlhof_software_gantry_web"><code>ohlhof_software_gantry_web</code></a> (TypeScript / React 19 Command Room, 285 Vitest tests), and
-        <a href="https://github.com/Ohlhof-Software-ApS/ohlhof_software_ai_core"><code>ohlhof_software_ai_core</code></a> (123 tests).
+        Generation 2 stripped away the desktop UI coupling and alibi gates from Micro Shaper and split orchestration,
+        LLM core, and human supervision into three rigorously tested repositories:
+        <a href="https://github.com/Ohlhof-Software-ApS/ohlhof_software_gantry" target="_blank" rel="noopener noreferrer"><code>ohlhof_software_gantry</code></a> (Dart engine, 887 tests),
+        <a href="https://github.com/Ohlhof-Software-ApS/ohlhof_software_gantry_web" target="_blank" rel="noopener noreferrer"><code>ohlhof_software_gantry_web</code></a> (TypeScript / React 19 Command Room, 285 Vitest tests), and
+        <a href="https://github.com/Ohlhof-Software-ApS/ohlhof_software_ai_core" target="_blank" rel="noopener noreferrer"><code>ohlhof_software_ai_core</code></a> (pure Dart, 123 passing tests, KMP <code>StreamWatchdog</code>, <code>ScopedPathGuard</code>, <code>ShellRunner</code> with <code>killProcessTree</code>).
       </p>
       <p>
-        Rather than duplicating Gantry's documentation here, Gantry has its own focused GitHub Pages site covering its
-        five JSON Schema layers, <code>CitationValidator</code>, <code>StopRules</code>, <code>RoomRedactor</code>, and real
-        measured open-weight benchmarks (DeepSeek V4 Flash, Kimi K3, Qwen 3.8 via Lyceum vs. Claude Opus):
-        <a href="https://ohlhof-software-aps.github.io/ohlhof_software_gantry/">Read "What is Gantry?" →</a>
+        Gantry has its own dedicated documentation site covering its five JSON Schema layers, baseline-aware gates,
+        <code>CitationValidator</code>, <code>StopRules</code>, <code>RoomRedactor</code>, and measured EU open-weight benchmarks
+        (DeepSeek V4 Flash, Kimi K3, Qwen 3.8 via Lyceum vs. Claude Opus):
+        <a href="https://ohlhof-software-aps.github.io/ohlhof_software_gantry/" target="_blank" rel="noopener noreferrer">Read "What is Gantry?" ↗</a>
       </p>
     </section>
 
     <section id="gen3">
       <h2>Gen 3 — Hardened Linux Agent Sandbox &amp; Verification Layer</h2>
       <p>
-        By late 2026, state-of-the-art public coding harnesses (tool calling, context compaction, subagents, IDE/CLI ergonomics)
-        began improving faster than any solo custom loop could reasonably match. Maintaining a 70k-LOC custom execution loop
-        for daily coding stopped making economic sense — <strong>but the security, verification, and operational primitives
-        learned in Gen 1 &amp; Gen 2 became more valuable than ever.</strong>
+        By late 2026, state-of-the-art public coding harnesses (tool calling, compaction, subagents, CLI/IDE ergonomics)
+        were moving faster than any solo custom loop could justify matching. Maintaining a 70k-LOC custom execution loop
+        for everyday coding stopped making sense — <strong>but the security boundaries, deterministic verification gates,
+        and operational discipline learned across Gen 1–2 became the highest-leverage layer of all.</strong>
       </p>
       <p>
-        Generation 3 therefore flipped the architecture: treat coding harnesses as <strong>interchangeable, untrusted worker processes</strong>
-        inside a dedicated Linux sandbox host, surrounded by a privileged infrastructure layer managed from a separate workstation
-        over the local network.
+        Generation 3 therefore treats coding harnesses as <strong>interchangeable, untrusted worker processes</strong>
+        inside a dedicated Linux sandbox host, surrounded by a privileged infrastructure layer deployed from the operator's
+        Mac over the local network (lightweight local-network CI/CD for sandbox services).
       </p>
 
       <div class="diagram-wrap">
@@ -332,72 +392,152 @@
 
       <div class="callout">
         <strong>Core Security Invariant:</strong> If an autonomous coding agent is prompt-injected tomorrow and runs
-        <code>env</code> or reads its workspace dotfiles, it finds <strong>zero API keys, zero SMTP passwords, and zero
+        <code>env</code> or reads workspace dotfiles, it finds <strong>zero API keys, zero SMTP passwords, and zero
         GitHub push tokens</strong>. Credentials terminate exclusively inside <code>root</code>-owned localhost proxy
-        daemons deployed over the local network from the operator's Mac, enforcing strict allowlists and daily budget ceilings (fail-closed HTTP 403).
+        daemons deployed over the local network from the operator's Mac, enforcing strict allowlists and daily budget caps (fail-closed HTTP 403).
+      </div>
+    </section>
+
+    <section id="factory">
+      <h2>Putting It All Together: Live AI Software Factory &amp; Pull-Only Sandbox Delivery</h2>
+      <p>
+        Alongside personal developer harnesses, Ohlhof Software built a production multi-agent <strong>Software Factory</strong>
+        (private repo: <code>project_draft_api</code> + React 19 Backoffice, PostgreSQL 16 with 30+ migrations) that turns raw
+        customer ideas into interactive multi-device prototypes, scoped project briefs, and now — in its newest generation —
+        <strong>fully agentic multi-repo builds executed inside the hardened Linux sandbox</strong>.
+      </p>
+
+      <div class="two-col">
+        <div class="sub-card">
+          <h3>Stage 1 — Live Self-Healing Prototyping (In Production)</h3>
+          <ul>
+            <li><strong>Intake gate:</strong> Fast classifier filters gibberish/abuse before heavy generation starts.</li>
+            <li><strong><code>&lt;1s</code> TTFI live streaming:</strong> Streams interactive mobile + desktop web prototypes alongside a structured <em>Facts &amp; Assumptions Knowledge Ledger</em>.</li>
+            <li><strong>2-Layer Visual UX-QA Sidecar:</strong> Runs <code>&lt;30 ms</code> deterministic Playwright DOM/WCAG checks (open-sourced as <a href="https://github.com/Ohlhof-Software-ApS/visual-ux-qa-tool" target="_blank" rel="noopener noreferrer"><code>visual-ux-qa-tool</code> ↗</a>) <em>before</em> triggering bounded multimodal self-healing patches over SSE.</li>
+            <li><strong>GDPR &amp; cost controls:</strong> Fail-closed allowlist validator, daily global AI budget breaker, and crash-safe retention cleanup.</li>
+          </ul>
+        </div>
+        <div class="sub-card">
+          <h3>Stage 2 — Pull-Only Agentic Delivery (Unifying Gen 1–3)</h3>
+          <ul>
+            <li><strong>Zero inbound access into the sandbox:</strong> The public API enqueues Stage-1 handoff bundles; the Linux sandbox <strong>long-polls outbound</strong> (<code>GET /sandbox/jobs/poll</code>) with renewable leases and scoped Bearer worker auth.</li>
+            <li><strong>Three continuous mission modes:</strong> <code>initial_build</code> (backend + web + mobile), <code>feature_or_change</code>, and <code>sparring_and_options</code> (multi-persona critique &amp; ranked trade-off cards).</li>
+            <li><strong>Dual-layer continuity:</strong> Resumable agent sessions paired with durable on-disk memory (<code>MEMORY.md</code>, <code>DECISIONS.md</code>, git history) so projects never suffer amnesia across runs.</li>
+            <li><strong>Real-world E2E ship-back:</strong> Verified via headless Playwright + physical Android ADB screenshots before uploading previews, binaries, and self-contained HTML QA reports back outbound.</li>
+          </ul>
+        </div>
       </div>
 
-      <h3>Why This Matters for Enterprise Internal AI Platforms</h3>
-      <ul>
-        <li><strong>Harnesses become replaceable plugins:</strong> Model providers and agent CLIs change every quarter. Keeping security boundaries, proxy vaults, audit logs, and deterministic verification skills in the <em>system layer</em> prevents vendor lock-in.</li>
-        <li><strong>Zero-token deterministic verification first:</strong> Extracted into <a href="https://github.com/Ohlhof-Software-ApS/visual-ux-qa-tool"><code>visual-ux-qa</code></a> (TypeScript + Playwright), Layer 1 checks UTF-8 encoding (<code>æ/ø/å</code>), overflow, broken images, button collisions, and computed WCAG 2.1 contrast in <code>&lt;30 ms</code> before paying for multimodal vision critique.</li>
-        <li><strong>Local-network operational discipline:</strong> The private sandbox-infrastructure repo (systemd services, API key proxies, mail relay, push-deploy script) stays private for OpSec — the architectural contract is documented openly here without leaking internal hosts or configs.</li>
-      </ul>
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 940 190" width="100%" role="img" aria-label="Zero-Inbound Pull-Only Sandbox Factory Diagram">
+          <defs>
+            <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2dd4bf" />
+            </marker>
+            <marker id="arr2-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24" />
+            </marker>
+          </defs>
+
+          <!-- Public Tier -->
+          <rect x="16" y="22" width="330" height="146" rx="12" fill="#162033" stroke="#334155" stroke-width="1.5" />
+          <text x="34" y="48" fill="#94a3b8" font-size="11" font-weight="800">PUBLIC EU CLOUD TIER (STAGE 1 + QUEUE)</text>
+          <rect x="34" y="62" width="140" height="88" rx="8" fill="#0b1120" stroke="#24324a" />
+          <text x="104" y="84" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="700">Live Studio &amp; API</text>
+          <text x="104" y="102" text-anchor="middle" fill="#94a3b8" font-size="10">Stage 1 prototypes</text>
+          <text x="104" y="117" text-anchor="middle" fill="#94a3b8" font-size="10">2-Layer Visual UX-QA</text>
+          <text x="104" y="132" text-anchor="middle" fill="#94a3b8" font-size="10">Facts &amp; Assumptions</text>
+
+          <rect x="188" y="62" width="140" height="88" rx="8" fill="#0b1120" stroke="#2dd4bf" stroke-width="1.2" />
+          <text x="258" y="84" text-anchor="middle" fill="#2dd4bf" font-size="11.5" font-weight="700">Durable Job Queue</text>
+          <text x="258" y="102" text-anchor="middle" fill="#94a3b8" font-size="10">PostgreSQL leases</text>
+          <text x="258" y="117" text-anchor="middle" fill="#94a3b8" font-size="10">Handoff bundles</text>
+          <text x="258" y="132" text-anchor="middle" fill="#94a3b8" font-size="10">Artifact &amp; QA hosting</text>
+
+          <!-- Firewall Wall -->
+          <line x1="468" y1="16" x2="468" y2="174" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6 5" />
+          <text x="468" y="14" text-anchor="middle" fill="#fbbf24" font-size="10.5" font-weight="800">ZERO INBOUND PORTS</text>
+
+          <!-- Outbound Poll Arrows (Right -> Left!) -->
+          <line x1="588" y1="76" x2="352" y2="76" stroke="#2dd4bf" stroke-width="2" marker-end="url(#arr2)" />
+          <rect x="366" y="53" width="208" height="17" rx="4" fill="#0b1120" />
+          <text x="470" y="65" text-anchor="middle" fill="#2dd4bf" font-size="10.2" font-weight="700">1. Outbound Long-Poll (GET /jobs/poll)</text>
+
+          <line x1="588" y1="130" x2="352" y2="130" stroke="#fbbf24" stroke-width="2" marker-end="url(#arr2-amber)" />
+          <rect x="358" y="107" width="224" height="17" rx="4" fill="#0b1120" />
+          <text x="470" y="119" text-anchor="middle" fill="#fbbf24" font-size="10.2" font-weight="700">2. Outbound Ship-Back (Progress, APK, QA)</text>
+
+          <!-- Sandbox Tier -->
+          <rect x="590" y="22" width="334" height="146" rx="12" fill="#0f172a" stroke="#2dd4bf" stroke-width="1.6" />
+          <text x="608" y="48" fill="#2dd4bf" font-size="11" font-weight="800">HARDENED LINUX SANDBOX (PULL-ONLY WORKER)</text>
+          <rect x="608" y="62" width="146" height="88" rx="8" fill="#162033" stroke="#24324a" />
+          <text x="681" y="84" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="700">Agentic Runner</text>
+          <text x="681" y="102" text-anchor="middle" fill="#94a3b8" font-size="10">Resumable sessions</text>
+          <text x="681" y="117" text-anchor="middle" fill="#94a3b8" font-size="10">MEMORY &amp; DECISIONS</text>
+          <text x="681" y="132" text-anchor="middle" fill="#94a3b8" font-size="10">Root API proxy vaults</text>
+
+          <rect x="766" y="62" width="140" height="88" rx="8" fill="#162033" stroke="#24324a" />
+          <text x="836" y="84" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="700">Real-Device E2E</text>
+          <text x="836" y="102" text-anchor="middle" fill="#94a3b8" font-size="10">Playwright Web E2E</text>
+          <text x="836" y="117" text-anchor="middle" fill="#94a3b8" font-size="10">Physical Android ADB</text>
+          <text x="836" y="132" text-anchor="middle" fill="#94a3b8" font-size="10">Visual contact sheets</text>
+        </svg>
+      </div>
 
       <div class="callout warn">
-        <strong>Why the sandbox deployment repo itself is intentionally private:</strong> Publishing live internal network topologies,
-        hostnames, mail relays, or operational commit history from an active workstation-to-sandbox bridge would violate basic
-        OpSec. The public repos below contain all reusable engineering code (1,300+ tests) with zero operational exposure.
+        <strong>Why the factory API and sandbox deployment repos remain intentionally private:</strong> Publishing live
+        commercial backend logic, internal network topologies, mail relays, or active operational commit histories would
+        compromise OpSec. Every reusable engineering primitive (1,300+ tests) is open-sourced cleanly below.
       </div>
     </section>
 
     <section id="repos">
       <h2>Inspectable Public Repositories</h2>
-      <p>Every repository below is open-sourced under the MIT license and auditable on GitHub:</p>
-      <div style="overflow-x:auto; -webkit-overflow-scrolling:touch;">
-      <table>
-        <thead>
-          <tr><th>Repository</th><th>Stack</th><th>Gen</th><th>What to Inspect</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><a href="https://github.com/Ohlhof-Software-ApS/visual-ux-qa-tool"><strong>visual-ux-qa</strong></a></td>
-            <td>TypeScript · Playwright</td>
-            <td>Gen 3</td>
-            <td><code>&lt;30 ms</code> deterministic Layer-1 DOM/WCAG audit + Layer-1.5 click-through smoke CLI &amp; SSRF-safe runner.</td>
-          </tr>
-          <tr>
-            <td><a href="https://github.com/Ohlhof-Software-ApS/ohlhof_software_gantry_web"><strong>ohlhof_software_gantry_web</strong></a></td>
-            <td>TypeScript · React 19 · Vitest</td>
-            <td>Gen 2</td>
-            <td>Multi-Voice Command Room, EscalationInbox, SpendPanel &amp; <strong>285 Vitest unit tests</strong> (10.7k LOC TS).</td>
-          </tr>
-          <tr>
-            <td><a href="https://github.com/Ohlhof-Software-ApS/ohlhof_software_gantry"><strong>ohlhof_software_gantry</strong></a></td>
-            <td>Dart · JSON Schema · CLI</td>
-            <td>Gen 2</td>
-            <td>Contract-driven AI build engine, <code>CitationValidator</code>, <code>StopRules</code>, <code>RoomRedactor</code>, <strong>887 tests</strong> + <a href="https://ohlhof-software-aps.github.io/ohlhof_software_gantry/">Gantry Docs</a>.</td>
-          </tr>
-          <tr>
-            <td><a href="https://github.com/Ohlhof-Software-ApS/ohlhof_software_ai_core"><strong>ohlhof_software_ai_core</strong></a></td>
-            <td>Pure Dart (1 dep: <code>http</code>)</td>
-            <td>Gen 2</td>
-            <td>4 structured providers (incl. EU Lyceum open-weight), KMP <code>StreamWatchdog</code>, <code>ScopedPathGuard</code>, <strong>123 tests</strong>.</td>
-          </tr>
-          <tr>
-            <td><a href="https://github.com/Ohlhof-Software-ApS/ai_project_shaper"><strong>ai_project_shaper</strong></a></td>
-            <td>Flutter / Dart</td>
-            <td>Gen 1</td>
-            <td>Historical archive (<code>git init</code> Sept 27, 2025 – Oct 7, 2026 · <strong>666 commits</strong>, v1 + v2) — origin of <code>ai_core</code> &amp; lightweight non-agentic sparring tool.</td>
-          </tr>
-        </tbody>
-      </table>
+      <p>Every repository below is open-sourced under the MIT license and opens in a new tab:</p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Repository</th><th>Stack</th><th>Stage</th><th>What to Inspect</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="https://github.com/Ohlhof-Software-ApS/visual-ux-qa-tool" target="_blank" rel="noopener noreferrer"><strong>visual-ux-qa-tool</strong> ↗</a></td>
+              <td>TypeScript · Playwright</td>
+              <td>Gen 3</td>
+              <td><code>&lt;30 ms</code> deterministic Layer-1 DOM/WCAG audit + Layer-1.5 click-through smoke CLI &amp; SSRF-safe runner (extracted from Stage 1 QA sidecar).</td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/Ohlhof-Software-ApS/ohlhof_software_gantry_web" target="_blank" rel="noopener noreferrer"><strong>ohlhof_software_gantry_web</strong> ↗</a></td>
+              <td>TypeScript · React 19 · Vitest</td>
+              <td>Gen 2</td>
+              <td>Multi-Voice Command Room, EscalationInbox, SpendPanel &amp; <strong>285 Vitest unit tests</strong> (10.7k LOC TS).</td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/Ohlhof-Software-ApS/ohlhof_software_gantry" target="_blank" rel="noopener noreferrer"><strong>ohlhof_software_gantry</strong> ↗</a></td>
+              <td>Dart · JSON Schema · CLI</td>
+              <td>Gen 2</td>
+              <td>Contract-driven AI build engine, <code>CitationValidator</code>, <code>StopRules</code>, <code>RoomRedactor</code>, <strong>887 tests</strong> + <a href="https://ohlhof-software-aps.github.io/ohlhof_software_gantry/" target="_blank" rel="noopener noreferrer">Gantry Docs ↗</a>.</td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/Ohlhof-Software-ApS/ohlhof_software_ai_core" target="_blank" rel="noopener noreferrer"><strong>ohlhof_software_ai_core</strong> ↗</a></td>
+              <td>Pure Dart (1 dep: <code>http</code>)</td>
+              <td>Gen 2</td>
+              <td>4 structured providers (incl. EU Lyceum open-weight), KMP <code>StreamWatchdog</code>, <code>ScopedPathGuard</code>, <strong>123 passing tests</strong>.</td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/Ohlhof-Software-ApS/ai_project_shaper" target="_blank" rel="noopener noreferrer"><strong>ai_project_shaper</strong> ↗</a></td>
+              <td>Flutter / Dart</td>
+              <td>Gen 1 &amp; 1.5</td>
+              <td>Mega Shaper (<code>git init</code> Sept 27, 2025) &amp; Micro Shaper (<a href="https://github.com/Ohlhof-Software-ApS/ai_project_shaper/tree/master/lib/v2" target="_blank" rel="noopener noreferrer"><code>lib/v2</code> ↗</a>, <strong>666 commits</strong>) — origin of <code>ai_core</code> &amp; Gantry blueprint.</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
   </main>
 
   <footer class="wrap">
-    <div>Built &amp; documented by Frank Ole Ohlhof · <a href="https://ohlhof-software.dk">ohlhof-software.dk</a> · <a href="https://www.linkedin.com/in/frank-ohlhof">LinkedIn</a></div>
+    <div>Built &amp; documented by Frank Ole Ohlhof · <a href="https://ohlhof-software.dk" target="_blank" rel="noopener noreferrer">ohlhof-software.dk ↗</a> · <a href="https://www.linkedin.com/in/frank-ohlhof" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div>
     <div>All public code MIT licensed · Zero private client data</div>
   </footer>
 </body>
