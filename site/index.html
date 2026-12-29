@@ -171,8 +171,8 @@
           <div>
             <span class="gen-badge">Gen 1 · Early Custom Loop</span>
             <h3>ai_project_shaper</h3>
-            <div class="gen-date">Sept 27, 2025 – Feb 20, 2026 · 405 commits</div>
-            <p>Autonomous Flutter/Dart desktop harness built before modern coding agents matured: Plan → Implement → Screenshot Vision-QA → Squash-Merge. Still kept handy for clean, non-agentic sparring API calls.</p>
+            <div class="gen-date">Sept 27, 2025 – Oct 7, 2026 · 666 commits</div>
+            <p>Autonomous Flutter/Dart desktop harness built before modern coding agents matured: evolved from v1 Plan → Implement → Screenshot Vision-QA loops to a v2 MicroPlan, Claude/Lyceum stage router &amp; blocker engine. Still kept handy for clean, non-agentic sparring API calls.</p>
           </div>
           <div class="gen-links">
             <a href="https://github.com/Ohlhof-Software-ApS/ai_project_shaper">GitHub Repo →</a>
@@ -206,12 +206,13 @@
     </section>
 
     <section id="gen1">
-      <h2>Gen 1 — <code>ai_project_shaper</code> (September 2025)</h2>
+      <h2>Gen 1 — <code>ai_project_shaper</code> (Sept 2025 – Oct 2026)</h2>
       <p>
         In September 2025, everyday coding agents still struggled with multi-file changes and had no reliable visual verification loop.
-        <code>ai_project_shaper</code> ("Mega Shaper", <code>git init 2025-09-27</code>, 405 commits) built a complete
-        desktop workflow around structured OpenAI/Gemini/BlackForest calls: generating acceptance plans, applying edits across
-        project modules, capturing rendered UI screenshots, rating them with a vision model, and squashing verified iterations into git.
+        <code>ai_project_shaper</code> ("Mega Shaper", <code>git init 2025-09-27</code>, 666 commits, ~47k LOC) evolved over a full year —
+        from v1 desktop workflows around OpenAI/Gemini/BlackForest calls (planning, scoped edits, UI screenshots, vision rating, git squash)
+        to its September 2026 <code>lib/v2/</code> engine (~19k LOC) adding Claude, Lyceum open-weight routing, <code>MicroPlanService</code>,
+        and blocker reconciliation right up to October 7, 2026 — the day before <code>ai_core</code> and <code>Gantry</code> launched.
       </p>
       <ul>
         <li><strong>What survived into production:</strong> Its battle-tested structured provider payloads and retry logic were extracted into the dependency-free pure-Dart library <a href="https://github.com/Ohlhof-Software-ApS/ohlhof_software_ai_core"><code>ohlhof_software_ai_core</code></a> (123 passing tests, including an O(n) KMP <code>StreamWatchdog</code> and <code>ScopedPathGuard</code>).</li>
@@ -387,7 +388,7 @@
             <td><a href="https://github.com/Ohlhof-Software-ApS/ai_project_shaper"><strong>ai_project_shaper</strong></a></td>
             <td>Flutter / Dart</td>
             <td>Gen 1</td>
-            <td>Historical archive (<code>git init</code> Sept 27, 2025 · 405 commits) — origin of <code>ai_core</code> &amp; lightweight non-agentic sparring tool.</td>
+            <td>Historical archive (<code>git init</code> Sept 27, 2025 – Oct 7, 2026 · <strong>666 commits</strong>, v1 + v2) — origin of <code>ai_core</code> &amp; lightweight non-agentic sparring tool.</td>
           </tr>
         </tbody>
       </table>
