@@ -8,8 +8,8 @@ Static engineering write-up deployed via GitHub Pages (`.github/workflows/pages.
 
 | Stage | Artifact / Repository | Stack | Role |
 | --- | --- | --- | --- |
-| **Gen 1** (`2025-09-27`) | `ai_project_shaper` (Mega Shaper) | Flutter / Dart (666 commits total) | Daily Plan → Code → Vision-QA workhorse; still used for simple non-agentic sparring calls |
-| **Gen 1.5** (`2026-09-12`) | `ai_project_shaper/lib/v2/` (Micro Shaper) | Flutter / Dart (~19k LOC, 16 test files) | Unattended multi-project Flash-model PoC experiment (Flutter + Web + API for a few EUR/DKK); direct Dart blueprint for `ai_core` & `Gantry` |
+| **Gen 1** (`2025-09-27`) | `ai-project-shaper` (Mega Shaper) | Flutter / Dart (666 commits total) | Daily Plan → Code → Vision-QA workhorse; still used for simple non-agentic sparring calls |
+| **Gen 1.5** (`2026-09-12`) | `ai-project-shaper/lib/v2/` (Micro Shaper) | Flutter / Dart (~19k LOC, 16 test files) | Unattended multi-project Flash-model PoC experiment (Flutter + Web + API for a few EUR/DKK); direct Dart blueprint for `ai_core` & `Gantry` |
 | **Gen 2** (`2026-10-08`) | `ohlhof_software_ai_core` | Pure Dart (123 passing tests) | 4 structured providers (incl. EU Lyceum), 4-dialect schema compiler, KMP `StreamWatchdog`, `ScopedPathGuard`, `ShellRunner` |
 | **Gen 2** (`2026-10-08`) | `ohlhof_software_gantry` | Dart (887 tests + GitHub Pages) | Contract-driven loops (`*.run.yaml`), baseline-aware gates, `CitationValidator`, `StopRules`, `RoomRedactor` |
 | **Gen 2** (`2026-10-21`) | `ohlhof_software_gantry_web` | TypeScript / React 19 (285 tests) | Multi-Voice Command Room, Escalation Inbox, ManualTaskList & Spend Telemetry |

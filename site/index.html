@@ -30,96 +30,116 @@
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.62;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
     a { color: var(--teal); text-decoration: none; font-weight: 600; }
     a:hover { text-decoration: underline; }
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 0 24px; }
 
     nav.top {
       position: sticky; top: 0; z-index: 20;
-      background: rgba(248, 250, 252, 0.92);
-      backdrop-filter: blur(10px);
+      background: rgba(248, 250, 252, 0.94);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
     nav.top .inner {
       min-height: 58px; padding: 8px 0;
-      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
     }
-    .brand { font-weight: 800; font-size: 15px; letter-spacing: -0.02em; color: var(--ink); }
-    .brand span { color: var(--teal); }
-    .nav-links { display: flex; gap: 16px; font-size: 13.2px; flex-wrap: wrap; }
+    .brand { font-weight: 800; font-size: 14.5px; letter-spacing: -0.02em; color: var(--ink); display: inline-flex; align-items: center; gap: 8px; }
+    .brand-dot { width: 8px; height: 8px; border-radius: 99px; background: var(--teal); display: inline-block; }
+    .brand span.sub { color: var(--muted); font-weight: 600; }
+    .nav-links { display: flex; gap: 18px; font-size: 13.2px; flex-wrap: wrap; }
     .nav-links a { color: var(--muted); font-weight: 500; }
     .nav-links a:hover { color: var(--ink); text-decoration: none; }
 
     header.hero {
       background: linear-gradient(135deg, #0b1120 0%, #115e59 100%);
       color: #fff;
-      padding: 62px 0 52px;
+      padding: 64px 0 56px;
     }
     .eyebrow {
       display: inline-block; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em;
-      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22);
-      padding: 4px 12px; border-radius: 999px; color: #ccfbf1; margin-bottom: 16px;
+      background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.22);
+      padding: 4px 12px; border-radius: 999px; color: #ccfbf1; margin-bottom: 18px;
     }
     header.hero h1 {
-      margin: 0 0 14px; font-size: clamp(28px, 4.4vw, 42px); line-height: 1.15; letter-spacing: -0.025em; max-width: 860px;
+      margin: 0 0 16px; font-size: clamp(28px, 4.2vw, 42px); line-height: 1.14; letter-spacing: -0.028em; max-width: 840px;
     }
     header.hero p.lead {
-      margin: 0 0 24px; color: #cbd5e1; font-size: 16.2px; max-width: 800px;
+      margin: 0 0 26px; color: #cbd5e1; font-size: 16px; line-height: 1.65; max-width: 780px;
     }
-    header.hero strong { color: #ffffff; }
+    header.hero strong { color: #ffffff; font-weight: 700; }
     .hero-meta {
-      display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 13px; color: #99f6e4;
+      display: flex; flex-wrap: wrap; gap: 10px;
     }
+    .meta-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 12.5px; font-weight: 600; color: #e2e8f0;
+      background: rgba(15, 23, 42, 0.42); border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 5px 12px; border-radius: 999px;
+    }
+    .meta-dot { width: 6px; height: 6px; border-radius: 99px; background: #2dd4bf; flex-shrink: 0; }
 
-    main { padding: 40px 0 64px; }
+    main { padding: 36px 0 64px; }
     section {
       background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
-      padding: 28px 30px; margin-bottom: 22px;
+      padding: 30px 32px; margin-bottom: 24px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+      scroll-margin-top: 76px;
     }
-    h2 { margin: 0 0 10px; font-size: 22px; letter-spacing: -0.02em; }
-    h3 { margin: 18px 0 6px; font-size: 16px; color: var(--ink); }
-    p { margin: 0 0 12px; color: var(--muted); font-size: 14.8px; }
+    h2 { margin: 0 0 12px; font-size: 22px; line-height: 1.25; letter-spacing: -0.022em; }
+    h3 { margin: 22px 0 8px; font-size: 15.5px; line-height: 1.35; color: var(--ink); }
+    p { margin: 0 0 13px; color: var(--muted); font-size: 14.8px; }
     p:last-child { margin-bottom: 0; }
-    ul { margin: 8px 0 12px; padding-left: 20px; color: var(--muted); font-size: 14.5px; }
-    li { margin-bottom: 6px; }
+    ul { margin: 8px 0 12px; padding-left: 20px; color: var(--muted); font-size: 14.4px; }
+    li { margin-bottom: 7px; }
     strong { color: var(--ink); }
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.88em; background: #f1f5f9; padding: 1px 5px; border-radius: 4px; color: #0f172a;
+      font-size: 0.86em; background: #f1f5f9; border: 1px solid #e2e8f0;
+      padding: 1px 5px; border-radius: 5px; color: #0f172a;
     }
+    h2 code, h3 code {
+      font-size: 0.82em; padding: 1px 6px; font-weight: 600;
+    }
+    a code {
+      color: var(--teal); background: var(--teal-soft); border-color: var(--teal-border); font-weight: 600;
+    }
+    a:hover code { border-color: var(--teal); }
 
+    /* Spacious 2x2 grid on desktop, single column on mobile */
     .timeline {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 16px;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px;
     }
     .gen-card {
-      border: 1px solid var(--line); border-radius: 12px; padding: 17px 18px; background: #f8fafc;
+      border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; background: #f8fafc;
       display: flex; flex-direction: column; justify-content: space-between;
     }
     .gen-card.bridge { background: var(--indigo-soft); border-color: var(--indigo-border); }
     .gen-card.bridge .gen-badge { color: var(--indigo-ink); }
     .gen-card.active { background: var(--teal-soft); border-color: var(--teal-border); }
     .gen-badge {
-      display: inline-block; font-size: 10.8px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em;
+      display: inline-block; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em;
       color: var(--teal); margin-bottom: 6px;
     }
-    .gen-card h3 { margin: 0 0 4px; font-size: 16px; }
-    .gen-date { font-size: 12.2px; color: var(--muted); font-weight: 600; margin-bottom: 9px; }
-    .gen-card p { font-size: 13.5px; }
-    .gen-links { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 10px; font-size: 12.8px; }
+    .gen-card h3 { margin: 0 0 4px; font-size: 17px; }
+    .gen-date { font-size: 12.5px; color: var(--muted); font-weight: 600; margin-bottom: 10px; }
+    .gen-card p { font-size: 13.8px; line-height: 1.58; }
+    .gen-links { margin-top: 14px; padding-top: 10px; border-top: 1px solid rgba(15, 23, 42, 0.08); display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; }
 
     .two-col {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 14px;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 16px;
     }
     .sub-card {
-      background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px;
+      background: #f8fafc; border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px;
     }
-    .sub-card h3 { margin: 0 0 8px; font-size: 15.5px; }
-    .sub-card p, .sub-card li { font-size: 13.8px; }
+    .sub-card h3 { margin: 0 0 10px; font-size: 15.5px; }
+    .sub-card p, .sub-card li { font-size: 13.9px; }
 
     .callout {
-      border-radius: 12px; padding: 16px 18px; margin: 16px 0;
+      border-radius: 12px; padding: 16px 20px; margin: 18px 0 0;
       background: var(--teal-soft); border: 1px solid var(--teal-border); border-left: 4px solid var(--teal);
       font-size: 14.2px; color: #134e4a;
     }
@@ -128,31 +148,41 @@
     }
 
     .diagram-wrap {
-      background: var(--navy); border-radius: 14px; padding: 18px; margin: 18px 0; overflow-x: auto;
+      background: var(--navy); border-radius: 14px; padding: 20px 22px; margin: 20px 0 16px; overflow-x: auto;
+      border: 1px solid #1e293b;
     }
+    .diagram-wrap svg { display: block; min-width: 680px; }
 
     .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    table { width: 100%; border-collapse: collapse; font-size: 13.8px; margin-top: 12px; }
-    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
-    th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); background: #f8fafc; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.8px; margin-top: 14px; }
+    th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); background: #f8fafc; white-space: nowrap; }
+    .repo-link { white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
+    .stage-pill {
+      display: inline-block; white-space: nowrap; font-size: 11.5px; font-weight: 700;
+      padding: 2px 9px; border-radius: 999px; background: #f1f5f9; color: #334155; border: 1px solid #e2e8f0;
+    }
+    .stage-pill.gen3 { background: var(--teal-soft); color: var(--teal); border-color: var(--teal-border); }
 
     footer {
       border-top: 1px solid var(--line); padding: 28px 0 48px;
       font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 760px) {
+      .timeline, .two-col { grid-template-columns: 1fr; }
       section { padding: 22px 18px; }
+      header.hero { padding: 48px 0 42px; }
     }
   </style>
 </head>
 <body>
   <nav class="top">
     <div class="wrap inner">
-      <div class="brand">Frank Ole Ohlhof <span>· AI Harness Architecture</span></div>
+      <div class="brand"><span class="brand-dot"></span>Frank Ole Ohlhof <span class="sub">· AI Harness Architecture</span></div>
       <div class="nav-links">
         <a href="#arc">Evolution Arc</a>
-        <a href="#gen1">Gen 1 &amp; 1.5: Shaper</a>
+        <a href="#gen1">Gen 1 &amp; 1.5</a>
         <a href="#gen2">Gen 2: Gantry</a>
         <a href="#gen3">Gen 3: Sandbox</a>
         <a href="#factory">Live Factory</a>
@@ -172,9 +202,9 @@
         interchangeable SOTA harnesses behind root-isolated API vaults and zero-inbound job polling.
       </p>
       <div class="hero-meta">
-        <span>📅 First commit: Sept 27, 2025</span>
-        <span>🧪 1,300+ open-sourced automated tests</span>
-        <span>🔒 Zero raw secrets &amp; zero inbound sandbox ports</span>
+        <span class="meta-pill"><span class="meta-dot"></span>First commit: Sept 27, 2025</span>
+        <span class="meta-pill"><span class="meta-dot"></span>1,300+ open-sourced automated tests</span>
+        <span class="meta-pill"><span class="meta-dot"></span>Zero raw secrets &amp; zero inbound sandbox ports</span>
       </div>
     </div>
   </header>
@@ -193,56 +223,57 @@
           <div>
             <span class="gen-badge">Gen 1 · Daily Workhorse</span>
             <h3>Mega Shaper</h3>
-            <div class="gen-date">Sept 27, 2025 – Autumn 2026</div>
-            <p>Flutter/Dart desktop harness built before modern coding agents matured: Plan → Code → Screenshot Vision-QA → Git. Still used for lightweight non-agentic sparring API calls.</p>
+            <div class="gen-date">Sept 27, 2025 – Autumn 2026 · 666 commits total</div>
+            <p>Flutter/Dart desktop harness built before modern coding agents matured: Plan → Code → Screenshot Vision-QA → Git. Still used for lightweight, direct non-agentic sparring API calls.</p>
           </div>
           <div class="gen-links">
-            <a href="https://github.com/Ohlhof-Software-ApS/ai_project_shaper" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
+            <a href="https://github.com/Ohlhof-Software-ApS/ai-project-shaper" target="_blank" rel="noopener noreferrer">ai-project-shaper ↗</a>
           </div>
         </div>
         <div class="gen-card bridge">
           <div>
             <span class="gen-badge">Gen 1.5 · Bridge Experiment</span>
-            <h3>Micro Shaper (<code>lib/v2</code>)</h3>
-            <div class="gen-date">Sept 12 – Oct 7, 2026 · ~19k LOC</div>
+            <h3>Micro Shaper (lib/v2)</h3>
+            <div class="gen-date">Sept 12 – Oct 7, 2026 · ~19k LOC · 16 test files</div>
             <p>Built full multi-project PoCs (Flutter app + Backoffice web + shared API) unattended with cheap Flash models for a few EUR/DKK. Too complex &amp; alibi-gated for daily work — but became the direct Dart blueprint for Gantry.</p>
           </div>
           <div class="gen-links">
-            <a href="https://github.com/Ohlhof-Software-ApS/ai_project_shaper/tree/master/lib/v2" target="_blank" rel="noopener noreferrer">Inspect lib/v2 ↗</a>
+            <a href="https://github.com/Ohlhof-Software-ApS/ai-project-shaper/tree/master/lib/v2" target="_blank" rel="noopener noreferrer">Inspect lib/v2 ↗</a>
           </div>
         </div>
         <div class="gen-card">
           <div>
-            <span class="gen-badge">Gen 2 · Contract Engine</span>
-            <h3>ai_core + Gantry + Web</h3>
-            <div class="gen-date">Oct 8 – Dec 17, 2026 · 1,295 tests</div>
-            <p>Turned Micro Shaper's vision into real production gates: JSON Schema <code>*.run.yaml</code> contracts, git worktrees, <code>CitationValidator</code>, <code>StopRules</code>, Lyceum benchmarks &amp; React 19/TS Command Room.</p>
+            <span class="gen-badge">Gen 2 · Contract-Driven Engine</span>
+            <h3>ai_core + Gantry + Command Room</h3>
+            <div class="gen-date">Oct 8 – Dec 17, 2026 · 1,295 tests across 3 repos</div>
+            <p>Turned Micro Shaper's vision into real production gates: JSON Schema <code>*.run.yaml</code> contracts, git worktrees, <code>CitationValidator</code>, <code>StopRules</code>, Lyceum benchmarks &amp; React 19 / TypeScript Command Room.</p>
           </div>
           <div class="gen-links">
-            <a href="https://ohlhof-software-aps.github.io/ohlhof_software_gantry/" target="_blank" rel="noopener noreferrer">What is Gantry ↗</a>
+            <a href="https://ohlhof-software-aps.github.io/ohlhof_software_gantry/" target="_blank" rel="noopener noreferrer">What is Gantry? ↗</a>
             <a href="https://github.com/Ohlhof-Software-ApS/ohlhof_software_gantry_web" target="_blank" rel="noopener noreferrer">TS Command Room ↗</a>
           </div>
         </div>
         <div class="gen-card active">
           <div>
-            <span class="gen-badge">Gen 3 · System Layer</span>
+            <span class="gen-badge">Gen 3 · System &amp; Verification Layer</span>
             <h3>Hardened Linux Sandbox</h3>
-            <div class="gen-date">Q4 2026 – Present · Daily Prod</div>
-            <p>Stopped fighting the pace of frontier coding harnesses. Wrapped interchangeable SOTA harnesses inside a hardened Linux sandbox with root API vaults, <code>visual-ux-qa-tool</code> gates &amp; pull-only factory execution.</p>
+            <div class="gen-date">Q4 2026 – Present · Daily Production</div>
+            <p>Stopped fighting the pace of frontier coding harnesses. Wrapped interchangeable SOTA harnesses inside a hardened Linux sandbox with root API proxy vaults, <code>visual-ux-qa-tool</code> gates &amp; pull-only factory delivery.</p>
           </div>
           <div class="gen-links">
             <a href="https://github.com/Ohlhof-Software-ApS/visual-ux-qa-tool" target="_blank" rel="noopener noreferrer">visual-ux-qa-tool ↗</a>
-            <a href="#factory">Live Factory ↓</a>
+            <a href="#factory">Live Factory Blueprint ↓</a>
           </div>
         </div>
       </div>
     </section>
 
     <section id="gen1">
-      <h2>Gen 1 ("Mega Shaper") &amp; Gen 1.5 ("Micro Shaper" · <code>lib/v2</code>)</h2>
+      <h2>Gen 1 ("Mega Shaper") &amp; Gen 1.5 ("Micro Shaper" · lib/v2)</h2>
       <p>
-        Both live inside <a href="https://github.com/Ohlhof-Software-ApS/ai_project_shaper" target="_blank" rel="noopener noreferrer"><code>ai_project_shaper</code></a>
-        (<code>git init 2025-09-27</code>, 666 commits, ~47k LOC Dart, 16 test files) — and looking at the jump from v1 to <code>lib/v2</code>
+        Both live inside <a href="https://github.com/Ohlhof-Software-ApS/ai-project-shaper" target="_blank" rel="noopener noreferrer"><code>ai-project-shaper</code></a>
+        (<code>git init 2025-09-27</code>, 666 commits, ~47k LOC Dart, 16 test files) — and looking at the jump from v1 to
+        <a href="https://github.com/Ohlhof-Software-ApS/ai-project-shaper/tree/master/lib/v2" target="_blank" rel="noopener noreferrer"><code>lib/v2</code></a>
         shows the exact inflection point where an experimental multi-project prototype turned into Gantry's architecture.
       </p>
 
@@ -260,7 +291,7 @@
           </p>
         </div>
         <div class="sub-card">
-          <h3>Gen 1.5: Micro Shaper (<code>lib/v2</code> — Experimental Leap)</h3>
+          <h3>Gen 1.5: Micro Shaper (Experimental Leap)</h3>
           <p>
             Built in September 2026 (14 commits, ~19k LOC, 16 test files) with <code>MicroPlanService</code>
             (<code>craft → checkpoint → plan → WP loop → review</code>), deterministic <code>ProjectRecipe</code> scaffolds,
@@ -276,14 +307,14 @@
       <h3>Honest Postmortem: Why Micro Shaper Stayed Gen 1.5 (and Why Gantry Is in Dart)</h3>
       <ul>
         <li><strong>Why it never replaced Mega Shaper in daily work:</strong> Wiring a 1,000+ LOC unattended orchestrator into v1's Flutter desktop stores and 9 modal/sheet views made runs hard to govern, and its shell gate (<code>VerifyCommandRunner</code> — raw <code>/bin/sh -c</code> exit code + 120-line tail, no process-tree kill, no baseline separation, no citation validation) was too basic / "alibi-like" to trust unattended on real client code.</li>
-        <li><strong>Why it was the indispensable blueprint for Gen 2:</strong> Every core concept of <strong>Gantry v1.0</strong> — work-package contracts, stage routing, EU open-weight Lyceum routing, blocker pauses, workspace recipes — was already built and tested in Dart inside <code>lib/v2</code>. Reusing that proven Dart foundation is <em>both</em> why <code>ohlhof_software_ai_core</code> &amp; <code>Gantry</code> launched on <strong>October 8, 2026</strong> (24 hours after the last Shaper commit) <em>and</em> why Gantry's core engine stayed in Dart.</li>
+        <li><strong>Why it was the indispensable blueprint for Gen 2:</strong> Every core concept of <strong>Gantry v1.0</strong> — work-package contracts, stage routing, EU open-weight Lyceum routing, blocker pauses, workspace recipes — was already built and tested in Dart inside <code>lib/v2</code>. Reusing that proven Dart foundation is <em>both</em> why <a href="https://github.com/Ohlhof-Software-ApS/ohlhof_software_ai_core" target="_blank" rel="noopener noreferrer"><code>ohlhof_software_ai_core</code></a> &amp; Gantry launched on <strong>October 8, 2026</strong> (24 hours after the last Shaper commit) <em>and</em> why Gantry's core engine stayed in Dart.</li>
       </ul>
     </section>
 
     <section id="gen2">
-      <h2>Gen 2 — Making the Gates Real (<code>Gantry</code> + <code>gantry_web</code> + <code>ai_core</code>)</h2>
+      <h2>Gen 2 — Making the Gates Real: Gantry, Command Room &amp; AI Core</h2>
       <p>
-        Generation 2 stripped away the desktop UI coupling and alibi gates from Micro Shaper and split orchestration,
+        Generation 2 stripped away desktop UI coupling and alibi gates from Micro Shaper and split orchestration,
         LLM core, and human supervision into three rigorously tested repositories:
         <a href="https://github.com/Ohlhof-Software-ApS/ohlhof_software_gantry" target="_blank" rel="noopener noreferrer"><code>ohlhof_software_gantry</code></a> (Dart engine, 887 tests),
         <a href="https://github.com/Ohlhof-Software-ApS/ohlhof_software_gantry_web" target="_blank" rel="noopener noreferrer"><code>ohlhof_software_gantry_web</code></a> (TypeScript / React 19 Command Room, 285 Vitest tests), and
@@ -312,7 +343,7 @@
       </p>
 
       <div class="diagram-wrap">
-        <svg viewBox="0 0 940 360" width="100%" role="img" aria-label="Hardened Linux Agent Sandbox System Architecture">
+        <svg viewBox="0 0 940 374" width="100%" role="img" aria-label="Hardened Linux Agent Sandbox System Architecture">
           <defs>
             <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#2dd4bf" />
@@ -323,70 +354,71 @@
           </defs>
 
           <!-- Workstation -->
-          <rect x="16" y="24" width="215" height="310" rx="12" fill="#162033" stroke="#334155" stroke-width="1.5" />
-          <text x="123" y="54" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="700">OPERATOR WORKSTATION</text>
-          <text x="123" y="75" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">Mac · Local LAN Control</text>
-          <rect x="34" y="96" width="179" height="68" rx="8" fill="#0f172a" stroke="#24324a" />
-          <text x="123" y="120" text-anchor="middle" fill="#2dd4bf" font-size="11.5" font-weight="700">Local-Network CI / Deploy</text>
-          <text x="123" y="138" text-anchor="middle" fill="#94a3b8" font-size="10.5">Scripted push of systemd units,</text>
-          <text x="123" y="152" text-anchor="middle" fill="#94a3b8" font-size="10.5">proxy rules &amp; mail/alert services</text>
-          <rect x="34" y="182" width="179" height="62" rx="8" fill="#0f172a" stroke="#24324a" />
-          <text x="123" y="206" text-anchor="middle" fill="#fbbf24" font-size="11.5" font-weight="700">Secret Custody</text>
-          <text x="123" y="224" text-anchor="middle" fill="#94a3b8" font-size="10.5">API keys provisioned ONLY to</text>
-          <text x="123" y="238" text-anchor="middle" fill="#94a3b8" font-size="10.5">root-owned sandbox vaults</text>
-          <rect x="34" y="262" width="179" height="52" rx="8" fill="#0f172a" stroke="#24324a" />
-          <text x="123" y="284" text-anchor="middle" fill="#e2e8f0" font-size="11.5" font-weight="700">Human Review &amp; Reports</text>
-          <text x="123" y="301" text-anchor="middle" fill="#94a3b8" font-size="10.5">LAN report hub &amp; git review</text>
+          <rect x="16" y="20" width="216" height="334" rx="12" fill="#162033" stroke="#334155" stroke-width="1.5" />
+          <text x="124" y="50" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="700">OPERATOR WORKSTATION</text>
+          <text x="124" y="72" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">Mac · Local LAN Control</text>
+          <rect x="34" y="94" width="180" height="72" rx="8" fill="#0f172a" stroke="#24324a" />
+          <text x="124" y="118" text-anchor="middle" fill="#2dd4bf" font-size="11.5" font-weight="700">Local-Network CI / Deploy</text>
+          <text x="124" y="137" text-anchor="middle" fill="#94a3b8" font-size="10.5">Scripted push of systemd units,</text>
+          <text x="124" y="152" text-anchor="middle" fill="#94a3b8" font-size="10.5">proxy rules &amp; mail/alert services</text>
+          <rect x="34" y="184" width="180" height="68" rx="8" fill="#0f172a" stroke="#24324a" />
+          <text x="124" y="208" text-anchor="middle" fill="#fbbf24" font-size="11.5" font-weight="700">Secret Custody</text>
+          <text x="124" y="227" text-anchor="middle" fill="#94a3b8" font-size="10.5">API keys provisioned ONLY to</text>
+          <text x="124" y="242" text-anchor="middle" fill="#94a3b8" font-size="10.5">root-owned sandbox vaults</text>
+          <rect x="34" y="270" width="180" height="62" rx="8" fill="#0f172a" stroke="#24324a" />
+          <text x="124" y="295" text-anchor="middle" fill="#e2e8f0" font-size="11.5" font-weight="700">Human Review &amp; Reports</text>
+          <text x="124" y="313" text-anchor="middle" fill="#94a3b8" font-size="10.5">LAN report hub &amp; git review</text>
 
           <!-- Sandbox Outer Container -->
-          <rect x="275" y="16" width="648" height="328" rx="14" fill="#0f172a" stroke="#2dd4bf" stroke-width="1.6" />
-          <text x="295" y="42" fill="#2dd4bf" font-size="12" font-weight="800">DEDICATED LINUX AGENT SANDBOX HOST</text>
+          <rect x="276" y="14" width="648" height="346" rx="14" fill="#0f172a" stroke="#2dd4bf" stroke-width="1.6" />
+          <text x="296" y="40" fill="#2dd4bf" font-size="12" font-weight="800">DEDICATED LINUX AGENT SANDBOX HOST</text>
 
           <!-- Privileged Root Layer -->
-          <rect x="295" y="56" width="608" height="106" rx="10" fill="#1e1b2e" stroke="#fbbf24" stroke-width="1.3" />
-          <text x="313" y="78" fill="#fbbf24" font-size="11" font-weight="800">PRIVILEGED ROOT LAYER (UNREADABLE BY AGENT USER · 0600 CREDENTIALS)</text>
-          <rect x="313" y="90" width="136" height="58" rx="7" fill="#0b1120" stroke="#475569" />
-          <text x="381" y="112" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="700">Open-Weight Proxy</text>
-          <text x="381" y="129" text-anchor="middle" fill="#94a3b8" font-size="10">EU Lyceum · injects key</text>
-          <rect x="461" y="90" width="144" height="58" rx="7" fill="#0b1120" stroke="#475569" />
-          <text x="533" y="112" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="700">Policy Model Proxy</text>
-          <text x="533" y="129" text-anchor="middle" fill="#94a3b8" font-size="10">HTTP 403 allowlist + caps</text>
-          <rect x="617" y="90" width="132" height="58" rx="7" fill="#0b1120" stroke="#475569" />
-          <text x="683" y="112" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="700">Mail / Notify Vault</text>
-          <text x="683" y="129" text-anchor="middle" fill="#94a3b8" font-size="10">Scoped alerts · no SMTP pass</text>
-          <rect x="761" y="90" width="126" height="58" rx="7" fill="#0b1120" stroke="#475569" />
-          <text x="824" y="112" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="700">Local Bare Git</text>
-          <text x="824" y="129" text-anchor="middle" fill="#94a3b8" font-size="10">No GitHub push token</text>
+          <rect x="296" y="54" width="608" height="106" rx="10" fill="#1e1b2e" stroke="#fbbf24" stroke-width="1.3" />
+          <text x="314" y="76" fill="#fbbf24" font-size="11" font-weight="800">PRIVILEGED ROOT LAYER (UNREADABLE BY AGENT USER · 0600 CREDENTIALS)</text>
+          <rect x="314" y="88" width="136" height="58" rx="7" fill="#0b1120" stroke="#475569" />
+          <text x="382" y="110" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="700">Open-Weight Proxy</text>
+          <text x="382" y="128" text-anchor="middle" fill="#94a3b8" font-size="10">EU Lyceum · injects key</text>
+          <rect x="462" y="88" width="144" height="58" rx="7" fill="#0b1120" stroke="#475569" />
+          <text x="534" y="110" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="700">Policy Model Proxy</text>
+          <text x="534" y="128" text-anchor="middle" fill="#94a3b8" font-size="10">HTTP 403 allowlist + caps</text>
+          <rect x="618" y="88" width="132" height="58" rx="7" fill="#0b1120" stroke="#475569" />
+          <text x="684" y="110" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="700">Mail / Notify Vault</text>
+          <text x="684" y="128" text-anchor="middle" fill="#94a3b8" font-size="10">Scoped alerts · no SMTP pass</text>
+          <rect x="762" y="88" width="126" height="58" rx="7" fill="#0b1120" stroke="#475569" />
+          <text x="825" y="110" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="700">Local Bare Git</text>
+          <text x="825" y="128" text-anchor="middle" fill="#94a3b8" font-size="10">No GitHub push token</text>
 
-          <!-- Trust Boundary Line -->
-          <line x1="295" y1="178" x2="903" y2="178" stroke="#fbbf24" stroke-width="1.2" stroke-dasharray="6 4" />
-          <text x="599" y="174" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="700">LOCALHOST HTTP BOUNDARY · ZERO RAW CREDENTIALS CROSS THIS LINE</text>
+          <!-- Vertical arrows routed cleanly BEFORE boundary label pill -->
+          <line x1="232" y1="125" x2="294" y2="125" stroke="#fbbf24" stroke-width="1.8" marker-end="url(#arr-amber)" />
+          <line x1="382" y1="242" x2="382" y2="152" stroke="#2dd4bf" stroke-width="1.6" marker-end="url(#arr)" />
+          <line x1="534" y1="242" x2="534" y2="152" stroke="#2dd4bf" stroke-width="1.6" marker-end="url(#arr)" />
+
+          <!-- Trust Boundary Line + Masked Label Pill (never crossed by arrow!) -->
+          <line x1="296" y1="184" x2="904" y2="184" stroke="#fbbf24" stroke-width="1.2" stroke-dasharray="6 4" />
+          <rect x="444" y="173" width="388" height="21" rx="6" fill="#0f172a" stroke="#fbbf24" stroke-width="0.8" />
+          <text x="638" y="187" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="700">LOCALHOST HTTP BOUNDARY · ZERO RAW CREDENTIALS CROSS THIS LINE</text>
 
           <!-- Unprivileged Agent Layer -->
-          <rect x="295" y="192" width="608" height="136" rx="10" fill="#162033" stroke="#24324a" stroke-width="1.3" />
-          <text x="313" y="214" fill="#2dd4bf" font-size="11" font-weight="800">UNPRIVILEGED AGENT WORKSPACE (INTERCHANGEABLE SOTA HARNESSES)</text>
-          <rect x="313" y="226" width="184" height="86" rx="8" fill="#0b1120" stroke="#2dd4bf" stroke-width="1.2" />
-          <text x="405" y="248" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">SOTA Coding Harnesses</text>
-          <text x="405" y="266" text-anchor="middle" fill="#94a3b8" font-size="10.2">Swappable CLI / Agent runtimes</text>
-          <text x="405" y="281" text-anchor="middle" fill="#94a3b8" font-size="10.2">Skills, AGENTS.md &amp; eval loops</text>
-          <text x="405" y="296" text-anchor="middle" fill="#2dd4bf" font-size="10">Talks only to 127.0.0.1 proxies</text>
+          <rect x="296" y="206" width="608" height="138" rx="10" fill="#162033" stroke="#24324a" stroke-width="1.3" />
+          <text x="314" y="228" fill="#2dd4bf" font-size="11" font-weight="800">UNPRIVILEGED AGENT WORKSPACE (INTERCHANGEABLE SOTA HARNESSES)</text>
+          <rect x="314" y="242" width="184" height="86" rx="8" fill="#0b1120" stroke="#2dd4bf" stroke-width="1.2" />
+          <text x="406" y="264" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">SOTA Coding Harnesses</text>
+          <text x="406" y="282" text-anchor="middle" fill="#94a3b8" font-size="10.2">Swappable CLI / Agent runtimes</text>
+          <text x="406" y="297" text-anchor="middle" fill="#94a3b8" font-size="10.2">Skills, AGENTS.md &amp; eval loops</text>
+          <text x="406" y="312" text-anchor="middle" fill="#2dd4bf" font-size="10">Talks only to 127.0.0.1 proxies</text>
 
-          <rect x="513" y="226" width="184" height="86" rx="8" fill="#0b1120" stroke="#334155" />
-          <text x="605" y="248" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">Deterministic QA Gates</text>
-          <text x="605" y="266" text-anchor="middle" fill="#94a3b8" font-size="10.2">visual-ux-qa (&lt;30ms Playwright)</text>
-          <text x="605" y="281" text-anchor="middle" fill="#94a3b8" font-size="10.2">Vitest / Dart tests · 50-case evals</text>
-          <text x="605" y="296" text-anchor="middle" fill="#94a3b8" font-size="10.2">Progressive multi-persona QA</text>
+          <rect x="514" y="242" width="184" height="86" rx="8" fill="#0b1120" stroke="#334155" />
+          <text x="606" y="264" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">Deterministic QA Gates</text>
+          <text x="606" y="282" text-anchor="middle" fill="#94a3b8" font-size="10.2">visual-ux-qa-tool (&lt;30ms)</text>
+          <text x="606" y="297" text-anchor="middle" fill="#94a3b8" font-size="10.2">Vitest / Dart tests · 50-case evals</text>
+          <text x="606" y="312" text-anchor="middle" fill="#94a3b8" font-size="10.2">Progressive multi-persona QA</text>
 
-          <rect x="713" y="226" width="174" height="86" rx="8" fill="#0b1120" stroke="#334155" />
-          <text x="800" y="248" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">Local Hardware &amp; GPU</text>
-          <text x="800" y="266" text-anchor="middle" fill="#94a3b8" font-size="10.2">Headless Chromium · Docker</text>
-          <text x="800" y="281" text-anchor="middle" fill="#94a3b8" font-size="10.2">Physical Android ADB device</text>
-          <text x="800" y="296" text-anchor="middle" fill="#94a3b8" font-size="10.2">Local Ollama &amp; whisper.cpp</text>
-
-          <!-- Arrows -->
-          <line x1="231" y1="125" x2="293" y2="125" stroke="#fbbf24" stroke-width="1.8" marker-end="url(#arr-amber)" />
-          <line x1="405" y1="226" x2="405" y2="152" stroke="#2dd4bf" stroke-width="1.6" marker-end="url(#arr)" />
-          <line x1="533" y1="226" x2="533" y2="152" stroke="#2dd4bf" stroke-width="1.6" marker-end="url(#arr)" />
+          <rect x="714" y="242" width="174" height="86" rx="8" fill="#0b1120" stroke="#334155" />
+          <text x="801" y="264" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">Local Hardware &amp; GPU</text>
+          <text x="801" y="282" text-anchor="middle" fill="#94a3b8" font-size="10.2">Headless Chromium · Docker</text>
+          <text x="801" y="297" text-anchor="middle" fill="#94a3b8" font-size="10.2">Physical Android ADB device</text>
+          <text x="801" y="312" text-anchor="middle" fill="#94a3b8" font-size="10.2">Local Ollama &amp; whisper.cpp</text>
         </svg>
       </div>
 
@@ -409,7 +441,7 @@
 
       <div class="two-col">
         <div class="sub-card">
-          <h3>Stage 1 — Live Self-Healing Prototyping (In Production)</h3>
+          <h3>Stage 1 — Live Self-Healing Prototyping</h3>
           <ul>
             <li><strong>Intake gate:</strong> Fast classifier filters gibberish/abuse before heavy generation starts.</li>
             <li><strong><code>&lt;1s</code> TTFI live streaming:</strong> Streams interactive mobile + desktop web prototypes alongside a structured <em>Facts &amp; Assumptions Knowledge Ledger</em>.</li>
@@ -418,7 +450,7 @@
           </ul>
         </div>
         <div class="sub-card">
-          <h3>Stage 2 — Pull-Only Agentic Delivery (Unifying Gen 1–3)</h3>
+          <h3>Stage 2 — Pull-Only Agentic Delivery</h3>
           <ul>
             <li><strong>Zero inbound access into the sandbox:</strong> The public API enqueues Stage-1 handoff bundles; the Linux sandbox <strong>long-polls outbound</strong> (<code>GET /sandbox/jobs/poll</code>) with renewable leases and scoped Bearer worker auth.</li>
             <li><strong>Three continuous mission modes:</strong> <code>initial_build</code> (backend + web + mobile), <code>feature_or_change</code>, and <code>sparring_and_options</code> (multi-persona critique &amp; ranked trade-off cards).</li>
@@ -429,7 +461,7 @@
       </div>
 
       <div class="diagram-wrap">
-        <svg viewBox="0 0 940 190" width="100%" role="img" aria-label="Zero-Inbound Pull-Only Sandbox Factory Diagram">
+        <svg viewBox="0 0 940 198" width="100%" role="img" aria-label="Zero-Inbound Pull-Only Sandbox Factory Diagram">
           <defs>
             <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#2dd4bf" />
@@ -440,47 +472,48 @@
           </defs>
 
           <!-- Public Tier -->
-          <rect x="16" y="22" width="330" height="146" rx="12" fill="#162033" stroke="#334155" stroke-width="1.5" />
-          <text x="34" y="48" fill="#94a3b8" font-size="11" font-weight="800">PUBLIC EU CLOUD TIER (STAGE 1 + QUEUE)</text>
-          <rect x="34" y="62" width="140" height="88" rx="8" fill="#0b1120" stroke="#24324a" />
-          <text x="104" y="84" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="700">Live Studio &amp; API</text>
-          <text x="104" y="102" text-anchor="middle" fill="#94a3b8" font-size="10">Stage 1 prototypes</text>
-          <text x="104" y="117" text-anchor="middle" fill="#94a3b8" font-size="10">2-Layer Visual UX-QA</text>
-          <text x="104" y="132" text-anchor="middle" fill="#94a3b8" font-size="10">Facts &amp; Assumptions</text>
+          <rect x="16" y="28" width="330" height="148" rx="12" fill="#162033" stroke="#334155" stroke-width="1.5" />
+          <text x="34" y="54" fill="#94a3b8" font-size="11" font-weight="800">PUBLIC EU CLOUD TIER (STAGE 1 + QUEUE)</text>
+          <rect x="34" y="68" width="140" height="90" rx="8" fill="#0b1120" stroke="#24324a" />
+          <text x="104" y="90" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="700">Live Studio &amp; API</text>
+          <text x="104" y="109" text-anchor="middle" fill="#94a3b8" font-size="10">Stage 1 prototypes</text>
+          <text x="104" y="124" text-anchor="middle" fill="#94a3b8" font-size="10">2-Layer Visual UX-QA</text>
+          <text x="104" y="139" text-anchor="middle" fill="#94a3b8" font-size="10">Facts &amp; Assumptions</text>
 
-          <rect x="188" y="62" width="140" height="88" rx="8" fill="#0b1120" stroke="#2dd4bf" stroke-width="1.2" />
-          <text x="258" y="84" text-anchor="middle" fill="#2dd4bf" font-size="11.5" font-weight="700">Durable Job Queue</text>
-          <text x="258" y="102" text-anchor="middle" fill="#94a3b8" font-size="10">PostgreSQL leases</text>
-          <text x="258" y="117" text-anchor="middle" fill="#94a3b8" font-size="10">Handoff bundles</text>
-          <text x="258" y="132" text-anchor="middle" fill="#94a3b8" font-size="10">Artifact &amp; QA hosting</text>
+          <rect x="188" y="68" width="140" height="90" rx="8" fill="#0b1120" stroke="#2dd4bf" stroke-width="1.2" />
+          <text x="258" y="90" text-anchor="middle" fill="#2dd4bf" font-size="11.5" font-weight="700">Durable Job Queue</text>
+          <text x="258" y="109" text-anchor="middle" fill="#94a3b8" font-size="10">PostgreSQL leases</text>
+          <text x="258" y="124" text-anchor="middle" fill="#94a3b8" font-size="10">Handoff bundles</text>
+          <text x="258" y="139" text-anchor="middle" fill="#94a3b8" font-size="10">Artifact &amp; QA hosting</text>
 
           <!-- Firewall Wall -->
-          <line x1="468" y1="16" x2="468" y2="174" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6 5" />
-          <text x="468" y="14" text-anchor="middle" fill="#fbbf24" font-size="10.5" font-weight="800">ZERO INBOUND PORTS</text>
+          <line x1="468" y1="24" x2="468" y2="180" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6 5" />
+          <rect x="394" y="6" width="148" height="20" rx="5" fill="#1e1b2e" stroke="#fbbf24" stroke-width="0.9" />
+          <text x="468" y="19" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="800">ZERO INBOUND PORTS</text>
 
           <!-- Outbound Poll Arrows (Right -> Left!) -->
-          <line x1="588" y1="76" x2="352" y2="76" stroke="#2dd4bf" stroke-width="2" marker-end="url(#arr2)" />
-          <rect x="366" y="53" width="208" height="17" rx="4" fill="#0b1120" />
-          <text x="470" y="65" text-anchor="middle" fill="#2dd4bf" font-size="10.2" font-weight="700">1. Outbound Long-Poll (GET /jobs/poll)</text>
+          <line x1="588" y1="84" x2="352" y2="84" stroke="#2dd4bf" stroke-width="2" marker-end="url(#arr2)" />
+          <rect x="364" y="59" width="212" height="19" rx="5" fill="#0b1120" />
+          <text x="470" y="72" text-anchor="middle" fill="#2dd4bf" font-size="10.2" font-weight="700">1. Outbound Long-Poll (GET /jobs/poll)</text>
 
-          <line x1="588" y1="130" x2="352" y2="130" stroke="#fbbf24" stroke-width="2" marker-end="url(#arr2-amber)" />
-          <rect x="358" y="107" width="224" height="17" rx="4" fill="#0b1120" />
-          <text x="470" y="119" text-anchor="middle" fill="#fbbf24" font-size="10.2" font-weight="700">2. Outbound Ship-Back (Progress, APK, QA)</text>
+          <line x1="588" y1="138" x2="352" y2="138" stroke="#fbbf24" stroke-width="2" marker-end="url(#arr2-amber)" />
+          <rect x="356" y="113" width="228" height="19" rx="5" fill="#0b1120" />
+          <text x="470" y="126" text-anchor="middle" fill="#fbbf24" font-size="10.2" font-weight="700">2. Outbound Ship-Back (Progress, APK, QA)</text>
 
           <!-- Sandbox Tier -->
-          <rect x="590" y="22" width="334" height="146" rx="12" fill="#0f172a" stroke="#2dd4bf" stroke-width="1.6" />
-          <text x="608" y="48" fill="#2dd4bf" font-size="11" font-weight="800">HARDENED LINUX SANDBOX (PULL-ONLY WORKER)</text>
-          <rect x="608" y="62" width="146" height="88" rx="8" fill="#162033" stroke="#24324a" />
-          <text x="681" y="84" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="700">Agentic Runner</text>
-          <text x="681" y="102" text-anchor="middle" fill="#94a3b8" font-size="10">Resumable sessions</text>
-          <text x="681" y="117" text-anchor="middle" fill="#94a3b8" font-size="10">MEMORY &amp; DECISIONS</text>
-          <text x="681" y="132" text-anchor="middle" fill="#94a3b8" font-size="10">Root API proxy vaults</text>
+          <rect x="590" y="28" width="334" height="148" rx="12" fill="#0f172a" stroke="#2dd4bf" stroke-width="1.6" />
+          <text x="608" y="54" fill="#2dd4bf" font-size="11" font-weight="800">HARDENED LINUX SANDBOX (PULL-ONLY WORKER)</text>
+          <rect x="608" y="68" width="146" height="90" rx="8" fill="#162033" stroke="#24324a" />
+          <text x="681" y="90" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="700">Agentic Runner</text>
+          <text x="681" y="109" text-anchor="middle" fill="#94a3b8" font-size="10">Resumable sessions</text>
+          <text x="681" y="124" text-anchor="middle" fill="#94a3b8" font-size="10">MEMORY &amp; DECISIONS</text>
+          <text x="681" y="139" text-anchor="middle" fill="#94a3b8" font-size="10">Root API proxy vaults</text>
 
-          <rect x="766" y="62" width="140" height="88" rx="8" fill="#162033" stroke="#24324a" />
-          <text x="836" y="84" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="700">Real-Device E2E</text>
-          <text x="836" y="102" text-anchor="middle" fill="#94a3b8" font-size="10">Playwright Web E2E</text>
-          <text x="836" y="117" text-anchor="middle" fill="#94a3b8" font-size="10">Physical Android ADB</text>
-          <text x="836" y="132" text-anchor="middle" fill="#94a3b8" font-size="10">Visual contact sheets</text>
+          <rect x="766" y="68" width="140" height="90" rx="8" fill="#162033" stroke="#24324a" />
+          <text x="836" y="90" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="700">Real-Device E2E</text>
+          <text x="836" y="109" text-anchor="middle" fill="#94a3b8" font-size="10">Playwright Web E2E</text>
+          <text x="836" y="124" text-anchor="middle" fill="#94a3b8" font-size="10">Physical Android ADB</text>
+          <text x="836" y="139" text-anchor="middle" fill="#94a3b8" font-size="10">Visual contact sheets</text>
         </svg>
       </div>
 
@@ -501,34 +534,34 @@
           </thead>
           <tbody>
             <tr>
-              <td><a href="https://github.com/Ohlhof-Software-ApS/visual-ux-qa-tool" target="_blank" rel="noopener noreferrer"><strong>visual-ux-qa-tool</strong> ↗</a></td>
+              <td><a class="repo-link" href="https://github.com/Ohlhof-Software-ApS/visual-ux-qa-tool" target="_blank" rel="noopener noreferrer">visual-ux-qa-tool ↗</a></td>
               <td>TypeScript · Playwright</td>
-              <td>Gen 3</td>
+              <td><span class="stage-pill gen3">Gen 3</span></td>
               <td><code>&lt;30 ms</code> deterministic Layer-1 DOM/WCAG audit + Layer-1.5 click-through smoke CLI &amp; SSRF-safe runner (extracted from Stage 1 QA sidecar).</td>
             </tr>
             <tr>
-              <td><a href="https://github.com/Ohlhof-Software-ApS/ohlhof_software_gantry_web" target="_blank" rel="noopener noreferrer"><strong>ohlhof_software_gantry_web</strong> ↗</a></td>
+              <td><a class="repo-link" href="https://github.com/Ohlhof-Software-ApS/ohlhof_software_gantry_web" target="_blank" rel="noopener noreferrer">ohlhof_software_gantry_web ↗</a></td>
               <td>TypeScript · React 19 · Vitest</td>
-              <td>Gen 2</td>
+              <td><span class="stage-pill">Gen 2</span></td>
               <td>Multi-Voice Command Room, EscalationInbox, SpendPanel &amp; <strong>285 Vitest unit tests</strong> (10.7k LOC TS).</td>
             </tr>
             <tr>
-              <td><a href="https://github.com/Ohlhof-Software-ApS/ohlhof_software_gantry" target="_blank" rel="noopener noreferrer"><strong>ohlhof_software_gantry</strong> ↗</a></td>
+              <td><a class="repo-link" href="https://github.com/Ohlhof-Software-ApS/ohlhof_software_gantry" target="_blank" rel="noopener noreferrer">ohlhof_software_gantry ↗</a></td>
               <td>Dart · JSON Schema · CLI</td>
-              <td>Gen 2</td>
+              <td><span class="stage-pill">Gen 2</span></td>
               <td>Contract-driven AI build engine, <code>CitationValidator</code>, <code>StopRules</code>, <code>RoomRedactor</code>, <strong>887 tests</strong> + <a href="https://ohlhof-software-aps.github.io/ohlhof_software_gantry/" target="_blank" rel="noopener noreferrer">Gantry Docs ↗</a>.</td>
             </tr>
             <tr>
-              <td><a href="https://github.com/Ohlhof-Software-ApS/ohlhof_software_ai_core" target="_blank" rel="noopener noreferrer"><strong>ohlhof_software_ai_core</strong> ↗</a></td>
+              <td><a class="repo-link" href="https://github.com/Ohlhof-Software-ApS/ohlhof_software_ai_core" target="_blank" rel="noopener noreferrer">ohlhof_software_ai_core ↗</a></td>
               <td>Pure Dart (1 dep: <code>http</code>)</td>
-              <td>Gen 2</td>
+              <td><span class="stage-pill">Gen 2</span></td>
               <td>4 structured providers (incl. EU Lyceum open-weight), KMP <code>StreamWatchdog</code>, <code>ScopedPathGuard</code>, <strong>123 passing tests</strong>.</td>
             </tr>
             <tr>
-              <td><a href="https://github.com/Ohlhof-Software-ApS/ai_project_shaper" target="_blank" rel="noopener noreferrer"><strong>ai_project_shaper</strong> ↗</a></td>
+              <td><a class="repo-link" href="https://github.com/Ohlhof-Software-ApS/ai-project-shaper" target="_blank" rel="noopener noreferrer">ai-project-shaper ↗</a></td>
               <td>Flutter / Dart</td>
-              <td>Gen 1 &amp; 1.5</td>
-              <td>Mega Shaper (<code>git init</code> Sept 27, 2025) &amp; Micro Shaper (<a href="https://github.com/Ohlhof-Software-ApS/ai_project_shaper/tree/master/lib/v2" target="_blank" rel="noopener noreferrer"><code>lib/v2</code> ↗</a>, <strong>666 commits</strong>) — origin of <code>ai_core</code> &amp; Gantry blueprint.</td>
+              <td><span class="stage-pill">Gen 1 &amp; 1.5</span></td>
+              <td>Mega Shaper (<code>git init</code> Sept 27, 2025) &amp; Micro Shaper (<a href="https://github.com/Ohlhof-Software-ApS/ai-project-shaper/tree/master/lib/v2" target="_blank" rel="noopener noreferrer"><code>lib/v2</code> ↗</a>, <strong>666 commits</strong>) — origin of <code>ai_core</code> &amp; Gantry blueprint.</td>
             </tr>
           </tbody>
         </table>
